@@ -85,7 +85,7 @@ export async function loadRating(
 export async function saveRating(
   db: Firestore,
   userId: string,
-  publicName: string,
+  _publicName: string,
   soda: SodaDocument,
   value: RatingValue,
   create: boolean,
@@ -93,7 +93,6 @@ export async function saveRating(
 ): Promise<void> {
   const ratingReference = doc(db, COLLECTIONS.profiles, userId, COLLECTIONS.ratings, soda.id);
   const batch = writeBatch(db);
-  void publicName;
 
   if (reviewToClear?.markdown != null && (value === null || value === undefined)) {
     batch.update(
