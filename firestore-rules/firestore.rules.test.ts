@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // See LICENSE for copying terms.
 
+/* oxlint-disable typescript/no-unsafe-class-instance-assignment -- The rules test SDK intentionally returns Firestore test-context instances rather than constructing the web SDK class directly. */
+
 import {
   assertFails,
   assertSucceeds,

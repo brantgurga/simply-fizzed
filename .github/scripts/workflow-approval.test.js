@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // See LICENSE for copying terms.
 
+/* oxlint-disable typescript/no-unsafe-class-instance-assignment -- Focused test doubles intentionally implement only the GitHub Actions context methods exercised here. */
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import verifyStagingRun from "./verify-staging-run.js";
