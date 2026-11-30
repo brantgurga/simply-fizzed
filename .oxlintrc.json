@@ -19,11 +19,5 @@
     "import/no-unassigned-import": "off",
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error"
-  },
-  "overrides": [
-    {
-      "files": ["firestore-rules/**/*.test.ts", ".github/scripts/**/*.test.js"],
-      "rules": { "typescript/no-unsafe-class-instance-assignment": "off" }
-    }
-  ]
+  }
 }
