@@ -34,9 +34,9 @@
     "typescript": "~7.0.2"
   },
   "overrides": {
-    "glob@>=9.0.0 <=14.0.1": "14.0.3",
+    "glob@>=9.0.0 <=14.0.5": "14.0.6",
     "mocha": {
-      "minimatch": "11.0.3"
+      "minimatch": "11.0.10"
     }
   },
   "engines": {
@@ -55,7 +55,7 @@
     "esbuild@0.28.2": "Approved: tsx requires esbuild's validated native binary to run the Functions test suite."
   },
   "overrideNotes": {
-    "glob@>=9.0.0 <=14.0.1": "Temporary security override for GHSA-3g3m-2fjr-6pw4; remove when transitive dependencies require glob >=14.0.2.",
-    "mocha": "Temporary targeted minimatch override for GHSA-g3hv-75wg-m249; Mocha uses the compatible named export, unlike legacy Firebase tooling."
+    "glob@>=9.0.0 <=14.0.5": "Temporary security override for GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c; remove when transitive dependencies require glob >=14.0.6.",
+    "mocha": "Temporary targeted minimatch override for GHSA-g3hv-75wg-m249 and GHSA-cf2h-pxjq-68xw; Mocha uses the compatible named export."
   }
 }

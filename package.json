@@ -90,7 +90,7 @@
   "overrides": {
     "@grpc/grpc-js": "1.14.7",
     "@opentelemetry/core": "2.8.0",
-    "glob@>=9.0.0 <=14.0.1": "14.0.3",
+    "glob@>=9.0.0 <=14.0.5": "14.0.6",
     "uuid@<11.1.1": "11.1.1",
     "zod@<4.6.6": "4.6.7"
   },
@@ -111,14 +111,15 @@
     "re2": "Denied: Superstatic treats the native binding as optional and falls back to JavaScript RegExp when it is unavailable."
   },
   "auditNotes": {
+    "GHSA-25mm-r35j-6hgm": "No safe override: patched tar 8 requires Node 22 and removes the stream API used by node-gyp 13.1.0. The vulnerable synchronous stream extraction mode is not used by firebase-tools or node-gyp. Remove this exception when upstream consumers support tar 8.",
     "GHSA-g3hv-75wg-m249": "No compatible global override: firebase-tools and Superstatic call legacy minimatch releases as a CommonJS function, while patched minimatch 11 exports an object. The vulnerable packages are development tooling; remove this exception when upstream consumers support minimatch 11.",
     "GHSA-gcqx-w48m-w2h4": "No patched deepmerge release exists. CVE-2026-93753 was rejected by its CNA because the behavior does not cross a privilege boundary, but GitHub has not withdrawn its low-severity advisory. Exposure is limited to Workbox build tooling; remove this exception if GitHub withdraws the advisory or upstream ships a fix."
   },
   "overrideNotes": {
     "@grpc/grpc-js": "Temporary security pin for GHSA-m9gg-hp2v-232j and GHSA-f596-whhp-79r4; remove when firebase and Firebase tooling install @grpc/grpc-js >=1.14.7.",
-    "glob@>=9.0.0 <=14.0.1": "Temporary security override for GHSA-3g3m-2fjr-6pw4; remove when transitive dependencies require glob >=14.0.2.",
+    "@opentelemetry/core": "Temporary security pin for GHSA-8988-4f7v-96qf; remove when firebase-tools through @google-cloud/pubsub installs @opentelemetry/core >=2.8.0.",
+    "glob@>=9.0.0 <=14.0.5": "Temporary security override for GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c; remove when transitive dependencies require glob >=14.0.6.",
     "uuid@<11.1.1": "Temporary security pin for GHSA-w5hq-g745-h8pq; remove when firebase-tools and its transitive dependencies no longer install uuid <11.1.1.",
-    "zod@<4.6.6": "Temporary security pin for GHSA-mrhx-c7xc-m3w5; remove when @firebase-oss/ui-core and @firebase-oss/ui-react no longer pin vulnerable Zod.",
-    "@opentelemetry/core": "Temporary security pin for GHSA-8988-4f7v-96qf; remove when firebase-tools through @google-cloud/pubsub installs @opentelemetry/core >=2.8.0."
+    "zod@<4.6.6": "Temporary security pin for GHSA-mrhx-c7xc-m3w5; remove when @firebase-oss/ui-core and @firebase-oss/ui-react no longer pin vulnerable Zod."
   }
 }
