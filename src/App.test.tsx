@@ -3,7 +3,7 @@
 // See LICENSE for copying terms.
 
 import type { ReactNode } from "react";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import CssBaseline from "@mui/material/CssBaseline";
 import { createTheme, getContrastRatio, ThemeProvider } from "@mui/material/styles";
@@ -258,6 +258,64 @@ describe("App", () => {
     }
   });
 
+  it("uses FirebaseUI autocomplete attributes for every email and password screen", async () => {
+    const firebaseUiWarning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { deleteApp, initializeApp } =
+      await vi.importActual<typeof import("firebase/app")>("firebase/app");
+    const { initializeAuth, inMemoryPersistence } =
+      await vi.importActual<typeof import("firebase/auth")>("firebase/auth");
+    const { initializeUI } =
+      await vi.importActual<typeof import("@firebase-oss/ui-core")>("@firebase-oss/ui-core");
+    const { FirebaseUIProvider, ForgotPasswordAuthScreen, SignInAuthScreen, SignUpAuthScreen } =
+      await vi.importActual<typeof import("@firebase-oss/ui-react")>("@firebase-oss/ui-react");
+    const testApp = initializeApp(
+      { apiKey: "test-api-key", projectId: "demo-simply-fizzed" },
+      "autocomplete-attributes-test",
+    );
+    const ui = initializeUI(
+      { app: testApp, auth: initializeAuth(testApp, { persistence: inMemoryPersistence }) },
+      "autocomplete-attributes-test",
+    );
+    const screenFor = (authScreen: ReactNode) => (
+      <FirebaseUIProvider ui={ui}>{authScreen}</FirebaseUIProvider>
+    );
+    const { container, rerender, unmount } = render(screenFor(<SignInAuthScreen />));
+
+    expect(container.querySelector('input[type="email"]')).toHaveAttribute(
+      "autocomplete",
+      "username",
+    );
+    expect(container.querySelector('input[type="password"]')).toHaveAttribute(
+      "autocomplete",
+      "current-password",
+    );
+
+    rerender(screenFor(<ForgotPasswordAuthScreen />));
+    expect(container.querySelector('input[type="email"]')).toHaveAttribute(
+      "autocomplete",
+      "username",
+    );
+
+    rerender(screenFor(<SignUpAuthScreen />));
+    expect(container.querySelector('input[type="email"]')).toHaveAttribute(
+      "autocomplete",
+      "username",
+    );
+    expect(container.querySelector('input[type="password"]')).toHaveAttribute(
+      "autocomplete",
+      "new-password",
+    );
+
+    unmount();
+    await deleteApp(testApp);
+    await waitFor(() =>
+      expect(firebaseUiWarning).toHaveBeenCalledWith(
+        expect.stringContaining("auth/operation-not-supported-in-this-environment"),
+      ),
+    );
+    firebaseUiWarning.mockRestore();
+  });
+
   it("keeps browsing available without signing in", () => {
     render(<App />);
 
@@ -363,13 +421,10 @@ describe("App", () => {
       width: "100%",
     });
     expect(screen.getAllByRole("heading", { name: "Sign in" })).toHaveLength(1);
-    expect(screen.getByLabelText("Email")).toHaveAttribute("autocomplete", "username");
-    expect(screen.getByLabelText("Password")).toHaveAttribute("autocomplete", "current-password");
 
     await user.click(screen.getByRole("button", { name: "Forgot password?" }));
     expect(screen.getByLabelText("FirebaseUI forgot password")).toBeVisible();
     expect(screen.getByRole("heading", { name: "Reset password" })).toBeVisible();
-    expect(screen.getByLabelText("Email")).toHaveAttribute("autocomplete", "email");
 
     await user.click(screen.getByRole("button", { name: "Back to sign in" }));
     expect(screen.getByLabelText("FirebaseUI sign in")).toBeVisible();
@@ -377,8 +432,6 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Create an account" }));
     expect(screen.getByLabelText("FirebaseUI sign up")).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Create an account" })).toHaveLength(1);
-    expect(screen.getByLabelText("Email")).toHaveAttribute("autocomplete", "email");
-    expect(screen.getByLabelText("Password")).toHaveAttribute("autocomplete", "new-password");
   });
 
   it("allows an authenticated fan to add an attributed location", async () => {

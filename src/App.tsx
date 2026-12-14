@@ -2,17 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // See LICENSE for copying terms.
 
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 import Alert from "@mui/material/Alert";
 import AppBar from "@mui/material/AppBar";
@@ -62,31 +52,6 @@ type LoginScreenProps = {
   onComplete: () => void;
 };
 
-type AuthFormProps = {
-  children: ReactNode;
-  emailAutocomplete: "email" | "username";
-  passwordAutocomplete: "current-password" | "new-password";
-};
-
-function AuthForm({ children, emailAutocomplete, passwordAutocomplete }: AuthFormProps) {
-  const container = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    container.current
-      ?.querySelector<HTMLInputElement>('input[type="email"]')
-      ?.setAttribute("autocomplete", emailAutocomplete);
-    container.current
-      ?.querySelector<HTMLInputElement>('input[type="password"]')
-      ?.setAttribute("autocomplete", passwordAutocomplete);
-  }, [emailAutocomplete, passwordAutocomplete]);
-
-  return (
-    <Box ref={container} sx={{ display: "flex", justifyContent: "center", width: "100%" }}>
-      {children}
-    </Box>
-  );
-}
-
 const LoginScreen = lazy(async () => {
   const [firebaseUiCore, firebaseUiReact] = await Promise.all([
     import("@firebase-oss/ui-core"),
@@ -104,23 +69,19 @@ const LoginScreen = lazy(async () => {
       <FirebaseUIProvider ui={firebaseUi}>
         <Container component="main" maxWidth="sm" sx={{ py: 4 }}>
           <Stack spacing={3}>
-            {mode === "signUp" ? (
-              <AuthForm emailAutocomplete="email" passwordAutocomplete="new-password">
+            <Box sx={{ display: "flex", justifyContent: "center", width: "100%" }}>
+              {mode === "signUp" ? (
                 <SignUpAuthScreen onSignUp={onComplete} onSignInClick={() => setMode("signIn")} />
-              </AuthForm>
-            ) : mode === "forgotPassword" ? (
-              <AuthForm emailAutocomplete="email" passwordAutocomplete="current-password">
+              ) : mode === "forgotPassword" ? (
                 <ForgotPasswordAuthScreen onBackToSignInClick={() => setMode("signIn")} />
-              </AuthForm>
-            ) : (
-              <AuthForm emailAutocomplete="username" passwordAutocomplete="current-password">
+              ) : (
                 <SignInAuthScreen
                   onSignIn={onComplete}
                   onForgotPasswordClick={() => setMode("forgotPassword")}
                   onSignUpClick={() => setMode("signUp")}
                 />
-              </AuthForm>
-            )}
+              )}
+            </Box>
 
             <Button onClick={onCancel}>Back to browsing</Button>
           </Stack>
