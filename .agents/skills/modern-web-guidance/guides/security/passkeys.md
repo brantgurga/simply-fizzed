@@ -6,7 +6,7 @@ This guide provides high-density, action-oriented orientation for implementing s
 
 Passkeys rely on the Web Authentication API (WebAuthn), which imposes strict cross-cutting security constraints that must be satisfied before any implementation attempt:
 *   **Secure Contexts**: WebAuthn methods (`navigator.credentials.create` and `navigator.credentials.get`) are strictly gated behind Secure Contexts. Applications MUST run on `https://` in production, or `http://localhost` for local development.
-*   **Relying Party (RP) ID**: Every credential is tied to an RP ID (essentially the domain name of the application). The RP ID passed in the server-side options MUST match or be a valid suffix of the current origin's domain name (e.g., `example.com` is valid for `login.example.com`). Mismatches result in `SecurityError` exceptions on the client side.
+*   **Relying Party (RP) ID**: Every credential is tied to an RP ID (essentially the domain name of the application). The RP ID passed in the server-side options MUST match or be a valid registrable domain suffix of the current origin's domain name (e.g., `example.com` is valid for `login.example.com`), or be authorized via Related Origin Requests (`/.well-known/webauthn`). Mismatches result in `SecurityError` exceptions on the client side. **DO NOT** derive `rpId` from `window.location.hostname` on the client (for example, when calling WebAuthn Signal API methods), because `window.location.hostname` will not match a parent-domain or related-origin RP ID configured on the server; always read `rpId` from the server-provided WebAuthn options (`publicKey.rp.id` or `publicKey.rpId`) or backend API responses.
 
 ## 2. The AAGUID UX Caveat
 
@@ -24,6 +24,9 @@ For backend FIDO2/WebAuthn options generation and signature verification, develo
 *   **Go**: WebAuthn Go Library (github.com/go-webauthn/webauthn)
 *   **Ruby**: WebAuthn Ruby (github.com/cedarcode/webauthn-ruby)
 *   **PHP**: WebAuthn Framework (github.com/web-auth/webauthn-framework)
+
+### Post-Quantum (`ML-DSA`) Readiness
+Keep your backend WebAuthn library and runtime up to date so Relying Parties can negotiate and verify post-quantum **ML-DSA** passkeys (COSE IDs `-48` `ML-DSA-44`, `-49` `ML-DSA-65`, `-50` `ML-DSA-87`) as authenticators adopt them. Always keep options-generation and verification algorithm allowlists in sync, retain classical fallbacks (`-8` `EdDSA`, `-7` `ES256`, `-257` `RS256`), and ensure your credential public-key database column accommodates multi-kilobyte ML-DSA keys (see `passkey-registration` (via `npx -y modern-web-guidance@latest retrieve "passkey-registration"`)).
 
 ## 4. Use Case Reference Matrix
 
