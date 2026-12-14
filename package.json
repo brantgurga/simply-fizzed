@@ -43,7 +43,7 @@
     "@googlemaps/markerclusterer": "^2.6.2",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.5.0",
-    "firebase": "^12.19.0",
+    "firebase": "^13.5.0",
     "geofire-common": "^6.0.0",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-markdown": "^2.2.6",
