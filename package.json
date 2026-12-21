@@ -74,7 +74,7 @@
     "@types/wait-on": "^5.3.4",
     "@vitejs/plugin-react": "^6.3.1",
     "firebase-admin": "^14.7.0",
-    "firebase-tools": "^15.39.0",
+    "firebase-tools": "^16.0.1",
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.0",
