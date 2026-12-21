@@ -88,9 +88,6 @@
     "wait-on": "^9.5.1"
   },
   "overrides": {
-    "@google-cloud/pubsub": {
-      "@opentelemetry/core": "2.8.0"
-    },
     "glob@>=9.0.0 <=14.0.5": "14.0.6"
   },
   "lint-staged": {
@@ -113,7 +110,6 @@
     "GHSA-gcqx-w48m-w2h4": "No patched deepmerge release exists. CVE-2026-93753 was rejected by its CNA because the behavior does not cross a privilege boundary, but GitHub has not withdrawn its low-severity advisory. Exposure is limited to Workbox build tooling; remove this exception if GitHub withdraws the advisory or upstream ships a fix."
   },
   "overrideNotes": {
-    "@google-cloud/pubsub > @opentelemetry/core": "Temporary scoped security pin for GHSA-8988-4f7v-96qf; remove when firebase-tools through @google-cloud/pubsub installs @opentelemetry/core >=2.8.0.",
     "glob@>=9.0.0 <=14.0.5": "Temporary security override for GHSA-3g3m-2fjr-6pw4 and GHSA-qxr8-q827-836c; remove when transitive dependencies require glob >=14.0.6."
   }
 }
