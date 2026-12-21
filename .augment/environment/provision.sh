@@ -17,7 +17,7 @@ REPO=/workspace/brantgurga/simply-fizzed
 # installs whatever package-lock.json resolved to, and browser and emulator
 # artifacts must match that. Keep these in sync with package-lock.json.
 PLAYWRIGHT_FALLBACK_VERSION=1.63.0
-FIREBASE_TOOLS_FALLBACK_VERSION=15.30.2
+FIREBASE_TOOLS_FALLBACK_VERSION=16.0.1
 
 # Read the installed version of a package out of the lockfile.
 locked_version() {
