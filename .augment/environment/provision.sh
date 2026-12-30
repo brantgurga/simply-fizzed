@@ -16,8 +16,13 @@ REPO=/workspace/brantgurga/simply-fizzed
 # package.json declares caret ranges, so it is not the authority here: npm ci
 # installs whatever package-lock.json resolved to, and browser and emulator
 # artifacts must match that. Keep these in sync with package-lock.json.
-PLAYWRIGHT_FALLBACK_VERSION=1.63.0
+PLAYWRIGHT_FALLBACK_VERSION=1.66.1
 FIREBASE_TOOLS_FALLBACK_VERSION=16.0.1
+
+# gh extension providing `gh actions-lock`, which the pre-commit hook and the
+# GitHub Actions guidance both require. Pinned like every other tool this
+# repository installs; bump it deliberately.
+GH_ACTIONS_LOCK_VERSION=v0.5.1
 
 # Read the installed version of a package out of the lockfile.
 locked_version() {
@@ -64,6 +69,15 @@ apt-get update
 apt-get install -y --no-install-recommends temurin-25-jre gh
 java -version
 gh --version
+
+# `gh actions-lock` generates and verifies .github/workflows/actions.lock. The
+# pre-commit hook runs it on every commit that touches a workflow, so an image
+# without it fails commits inside an agent session.
+echo "=== gh actions-lock ==="
+gh extension install github/gh-actions-lock --pin "$GH_ACTIONS_LOCK_VERSION" --force
+# `gh extension list` exits 4 without credentials, which the build VM does not
+# have; the extension's own --version needs none.
+gh actions-lock --version
 
 echo "=== playwright browsers ==="
 mkdir -p "$PLAYWRIGHT_BROWSERS_PATH"
